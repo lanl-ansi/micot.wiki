@@ -128,6 +128,10 @@
 
 # Supported Modification Inputs
 
+Some key additional information about the types of data that can go into the fields of the input JSON specification.
+
+1. **component_type** 
+
 # JSON Output Specifications
 
 ```json
