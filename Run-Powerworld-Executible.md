@@ -36,6 +36,96 @@
 
 # JSON Input Specifications
 
+```json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "title": "Run Powerworld JSON schema",
+  "description": "These schema describes the fields for the JSON schema used by the powerworld application to modify power component data",
+  "properties": {
+    "modifications": {
+      "type": "array",
+      "description": "This block describes the necessary data for specifying a modification",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single modification",
+        "properties": {
+          "component_type": {
+            "type": "string",
+            "description": "The type of component to modify",
+            "enum": [ 
+                      "gov.lanl.micot.infrastructure.ep.model.ElectricPowerFlowConnection", 
+                      "gov.lanl.micot.infrastructure.ep.model.Bus", 
+                      "gov.lanl.micot.infrastructure.ep.model.Generator", 
+                      "gov.lanl.micot.infrastructure.ep.model.Load"
+                    ]  
+          },
+          "id": {
+            "type": "object",
+            "description": "JSON block for identifying a component",
+            "properties": {
+              "id_key": {
+                "type": "string",
+                "description": "The attribute used to identify the component",
+                "enum": [ 
+                          "POWERWORLD_LEGACY_ID" 
+                        ]
+              },
+              "id_value": {
+                "description": "The unique identifier"
+              },
+              "id_type": {
+                "type": "string",
+                "description": "The data type used for identifying a component",
+                "enum": [ 
+                          "string",
+                          "double",
+                          "integer",
+                          "boolean" 
+                        ]
+              }  
+            }
+          },
+ 
+         "modification": {
+            "type": "object",
+            "description": "JSON block for specifying the modification",
+            "properties": {
+              "modification_key": {
+                "type": "string",
+                "description": "The attribute to modify of the component",
+                "enum": [ 
+                          "DESIRED_STATUS",
+                          "VOLTAGE_PU",
+                          "PHASE_ANGLE",
+                          "ACTUAL_REACTIVE_GENERATION",
+                          "ACTUAL_REAL_GENERATION",
+                          "ACTUAL_REACTIVE_LOAD",
+                          "ACTUAL_REAL_LOAD"
+                        ]
+              },
+              "modification_value": {
+                "description": "The value of the modification"
+              },
+              "modification_type": {
+                "type": "string",
+                "description": "The data type of the modification",
+                "enum": [ 
+                          "string",
+                          "double",
+                          "integer",
+                          "boolean" 
+                        ]
+              }  
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 # Supported Modification Inputs
 
 # JSON Output Specifications
