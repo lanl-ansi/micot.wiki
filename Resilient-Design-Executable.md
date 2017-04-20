@@ -26,4 +26,4 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
     ```
     sudo apt-get install git
     ```
-3. Install cplex, SCIP, and/or Coin-or (see the [README]())
+3. Install cplex, SCIP, and/or Coin-or (see the [README](https://github.com/lanl-ansi/micot))
