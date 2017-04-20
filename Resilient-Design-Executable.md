@@ -27,3 +27,16 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
     sudo apt-get install git
     ```
 3. Install cplex, SCIP, and/or Coin-or (see the [README](https://github.com/lanl-ansi/micot))
+
+4. Get the RDT jar file
+    ```
+    git clone https://github.com/lanl-ansi/micot-application-rdt.git
+    ```
+5. Test RDT using the examples included in the git repository checked out in step 4 (using the micot-rdt.jar file that was checked out)
+    ```
+    java -jar micot-rdt.jar -c lpnorm/example.json -e out.json
+    ```
+
+# JSON Input Format
+
+# JSON Output Format
