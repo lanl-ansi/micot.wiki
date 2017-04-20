@@ -36,6 +36,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
     ```
     java -jar micot-rdt.jar -c lpnorm/example.json -e out.json
     ```
+6. The -c is a required field that points at the location of the RDT input file. -e is an optional field that points at the location where RDT will save the output. The default is out.json
 
 # JSON Input Format
 
@@ -454,3 +455,214 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
 ```
 
 # JSON Output Format
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "description": "The definition of the output from RDT",
+  "properties": {
+    "design_solution": {
+      "type": "object",
+      "description": "The block defines the design solution.",
+      "properties": {
+        "design_cost": {
+          "type": "number",
+          "description": "The cost of the chosen design"
+        },
+        "lines": {
+          "type": "array",
+          "description": "This block defines the design solution associated with lines",
+          "items": {
+            "type": "object",
+            "description": "The design of a specific line",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The line's unique identifier"
+              },
+              "hardened": {
+                "type": "boolean",
+                "description": "Whether or not a line was hardened"
+              },
+              "built": {
+                "type": "boolean",
+                "description": "Whether or not a line was built"
+              },
+              "switch_built": {
+                "type": "boolean",
+                "description": "Whether or not a switch was added to a line"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        "generators": {
+          "type": "array",
+          "description": "This block defines the design solution associated with generators",
+          "items": {
+            "type": "object",
+            "description": "The design of a specific generator",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The unique identider for the generator"
+              },
+              "built_capacity": {
+                "type": "number",
+                "description": "The capacity built for this generator"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        }
+      },
+      "required": [
+        "design_cost"
+      ]
+    },
+    "scenario_solution": {
+      "type": "array",
+      "description": "Results associated with operations choices under a specific damage scenario.  These choices are generally fed to a trusted power flow simulator for verification",
+      "items": {
+        "type": "object",
+        "description": "The operations choices for a specific damage scenario.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The scenario's unique identifier"
+          },
+          "lines": {
+            "type": "array",
+            "description": "Line operations data",
+            "items": {
+              "type": "object",
+              "description": "A specific line's operation point",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier of the line"
+                },
+                "in_use": {
+                  "type": "boolean",
+                  "description": "Whether or not a line is in use.  Lack of use could be because the line is not built, it is damaged and/or the switch is open"
+                }
+              },
+              "required": [
+                "id",
+                "in_use"
+              ]
+            }
+          },
+          "buses": {
+            "type": "array",
+            "description": "The bus operating points",
+            "items": {
+              "type": "object",
+              "description": "A specific bus's operating point",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique id"
+                },
+                "voltage": {
+                  "type": "array",
+                  "description": "The three phase voltage magnitude for the bus",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "voltage"
+              ]
+            }
+          },
+          "generators": {
+            "type": "array",
+            "description": "The generator operating points",
+            "items": {
+              "type": "object",
+              "description": "A specific generator's operating point",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique id"
+                },
+                "real_phase": {
+                  "type": "array",
+                  "description": "Real output of the generator (3 phases)",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "reactive_phase": {
+                  "type": "array",
+                  "description": "Reactive output of the generator (3 phases)",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "real_phase",
+                "reactive_phase"
+              ]
+            }
+          },
+          "loads": {
+            "type": "array",
+            "description": "The load operating points for the damage scenario",
+            "items": {
+              "type": "object",
+              "description": "A specific load operating point",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The unique id"
+                },
+                "real_phase": {
+                  "type": "array",
+                  "description": "The 3 phase real consumption",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "reactive_phase": {
+                  "type": "array",
+                  "description": "The 3 phase reactive consumption",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "real_phase",
+                "reactive_phase"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "lines",
+          "buses",
+          "generators",
+          "loads"
+        ]
+      }
+    }
+  },
+  "required": [
+    "design_solution",
+    "scenario_solution"
+  ]
+}
+```
