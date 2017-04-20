@@ -39,4 +39,418 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
 
 # JSON Input Format
 
+```json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "title": "Resilient Design Tool (RDT) JSON schema",
+  "description": "These schema describes the fields for the JSON schema used by the RDT Tool",
+  "properties": {
+    "critical_load_met": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "This is a number between 0 and 1 indicates the percentage of critical load that must be met in each damage scenario",
+      "default": 0.98
+    },
+    "total_load_met": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "This is a number between 0 and 1 indicates the percentage of non-critical load that must be met in each damage scenario",
+      "default": 0.5
+    },
+    "chance_constraint": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "This is a number between 0 and 1 indicates percentage of damage scenarios where the critical and total load met constraints must be met",
+      "default": 1.0
+    },
+    "mva_base": {
+      "type": "number",
+      "description": "The MVA base for the power system",
+      "default": 100
+    },
+    "algorithm": {
+      "type": "string",
+      "description": "Choice of algorithm to run. miqp=full mixed integer model. sbd=scenario based decomposition. vns=variable neighborhood search",
+      "enum": ["miqp", "sbd", "vns"],
+      "default": "sbd"
+    },
+    "solver": {
+      "type": "string",
+      "description": "Choice of solver to use.",
+      "enum": ["cplex", "scip", "bonmin"],
+      "default": "scip"
+    },
+    "phase_variation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "This is a number that controls the amount of phase imbalance may occur at transformers in the system. This is a number between 0 and 1",
+      "default": 0.15
+    },
+    "buses": {
+      "type": "array",
+      "description": "This block describes the necessary bus (node) data for running an instance of RDT.",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single bus",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the bus"
+          },
+          "min_voltage": {
+            "type": "number",
+            "description": "Minimum voltage level for the bus in p.u.",
+            "default": 0.8
+          },
+          "max_voltage": {
+            "type": "number",
+            "description": "Maximum voltage level for the bus in p.u.",
+            "default": 1.2
+          },
+          "ref_voltage": {
+            "type": "number",
+            "description": "Reference voltage for the bus in p.u.",
+            "default": 1.0
+          },
+          "has_phase": {
+            "type": "array",
+            "description": "Array indicating whether or not a bus has a phase",
+            "items": {
+              "type": "boolean",
+              "description": "Entries of the array",
+              "default": true
+            }
+          },
+          "has_generator": {
+            "type": "boolean",
+            "description": "Flag indicating whether or not the bus has a generator.",
+            "default": false
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+  
+    "loads": {
+      "type": "array",
+      "description": "This block describes the loads of the power system.",
+      "items": {
+        "type": "object",
+        "description": "Each entry of the array provides information on one load.  More than one load per bus is allowed.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the load"
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Identifier of the bus the load is attached to"
+          },
+          "has_phase": {
+            "type": "array",
+            "description": "Array that indicates whether this load serves a phase or not",
+            "items": {
+              "type": "boolean",
+              "description": "There should be three entries in this array"
+            }
+          },
+          "max_real_phase": {
+            "type": "array",
+            "description": "Maximum or desired real load in MW",
+            "items": {
+              "type": "number",
+              "description": "A 3 entry array indicating the phase real load in MW"
+            }
+          },
+          "max_reactive_phase": {
+            "type": "array",
+            "description": "Maximum or desired reactive load in MVA",
+            "items": {
+              "type": "number",
+              "description": "A 3 entry array indicating the phase reactive load in MVA."
+            }
+          },
+          "is_critical": {
+            "type": "boolean",
+            "description": "a flag indicating whether or not a load is critical or not.",
+            "default": false
+          }
+        },
+        "required": [
+          "id",
+          "node_id",
+          "has_phase",
+          "max_real_phase",
+          "max_reactive_phase"
+        ]
+      }
+    },
+  
+    "lines": {
+      "type": "array",
+      "description": "This is an array of the lines in the power system model.",
+      "items": {
+        "type": "object",
+        "description": "Each entry contains a block containing information about a single line",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the line"
+          },
+          "node1_id": {
+            "type": "string",
+            "description": "Identifier of the first node the line is connected to"
+          },
+          "node2_id": {
+            "type": "string",
+            "description": "Identifier of the second the line is connected to"
+          },
+          "has_phase": {
+            "type": "array",
+            "description": "Vector of booleans corresponding to whether of not the line carries a phase",
+            "items": {
+              "type": "boolean",
+              "description": "A vector of 3 boolean values for the phases"
+            }
+          },
+          "capacity": {
+            "type": "number",
+            "description": "MVA capacity of the line",
+            "default": 1e30
+          },
+          "length": {
+            "type": "number",
+            "description": "The length of the line. Length units are consistent with the line code entries, i.e. impedance values are per length",
+            "default": 1.0
+          },
+          "num_phases": {
+            "type": "integer",
+            "description": "The number of phases the line carries.",
+            "default": 3
+          },
+          "is_transformer": {
+            "type": "boolean",
+            "description": "Flag indicating whether or not the line is a transformer",
+            "default": false
+          },
+          "line_code": {
+            "type": "string",
+            "description": "Line code identifier to get additional information about the line"
+          },
+          "construction_cost": {
+            "type": "number",
+            "description": "The cost of constructing this line.",
+            "default": 1e30
+          },
+          "harden_cost": {
+            "type": "number",
+            "description": "The cost of hardening this line.",
+            "default": 1e30
+          },
+          "switch_cost": {
+            "type": "number",
+            "description": "The cost of building a switch.",
+            "default": 1e30
+          },
+          "is_new": {
+            "type": "boolean",
+            "description": "Flag for whether or not this line is a new construction option.",
+            "default": false
+          },
+          "can_harden": {
+            "type": "boolean",
+            "description": "Flag for whether or not this line can be hardened.",
+            "default": true
+          },
+          "can_add_switch": {
+            "type": "boolean",
+            "description": "Flag for whether or not a switch can be built here",
+            "default": true
+          },
+          "has_switch": {
+            "type": "boolean",
+            "description": "Flag for whether or not a switch already exists at the line",
+            "default": false
+          }
+        },
+        "required": [
+          "id",
+          "node1_id",
+          "node2_id",
+          "has_phase",
+          "length",
+          "num_phases",
+          "line_code"
+        ]
+      }
+    },
+  
+  
+"lines_codes": {
+      "type": "array",
+      "description": "This is an array of the line codes of the model.  This used to compactly model aspects of a line that are common across lines.  For example, impedance values.",
+      "items": {
+        "type": "object",
+        "description": "Each entry contains a block containing information about a single line code",
+        "properties": {
+          "line code": {
+            "type": "string",
+            "description": "Unique identifier for the line code"
+          },
+          "num_phases": {
+            "type": "integer",
+            "description": "Number of phases for the line code"
+          },
+          "rmatrix": {
+            "type": "array",
+            "description": "An array of the resistance terms for the line (per length, per unit). The entries correspond to the rows of the rmatrix",
+            "items": {
+              "type": "array",
+              "description": "The first entry is phase A. The second entry is phase B. The third entry is phase C",
+              "items" : {
+                 "type": "number",
+                 "description": "Column entries for the rmatrix"
+              }
+            }
+          },
+          "xmatrix": {
+            "type": "array",
+            "description": "An array of the reactance terms for the line (per length, per unit). The entries correspond to the rows of the rmatrix",
+            "items": {
+              "type": "array",
+              "description": "The first entry is phase A. The second entry is phase B. The third entry is phase C",
+              "items" : {
+                 "type": "number",
+                 "description": "Column entries for the rmatrix"
+ 
+              }
+            }
+          }
+        },
+        "required": [
+          "line_code",
+          "num_phases",
+          "rmatrix",
+          "xmatrix"
+        ]
+      }
+    },
+  
+  
+    "generators": {
+      "type": "array",
+      "description": "This block describes the generators in the model.",
+      "items": {
+        "type": "object",
+        "description": "Each entry of this array contains information about one generator in the model.  More than one generator can exist at a bus",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the generator"
+          },
+          "node_id": {
+            "type": "string",
+            "description": "identifier of the bus the generator is connected to"
+          },
+          "has_phase": {
+            "type": "array",
+            "description": "Array of flags indicating whether or not a generator has a phase or not",
+            "items": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "max_real_phase": {
+            "type": "array",
+            "description": "Existing maximum real power output of the generator for each phase in MW",
+            "items": {
+              "type": "number",
+              "default": 1.7976931348623e+308
+            }
+          },
+          "max_reactive_phase": {
+            "type": "array",
+            "description": "Existing maximum raective power output of the generator for each phase in MVA",
+            "items": {
+              "type": "number",
+              "default": 1.7976931348623e+308
+            }
+          },
+          "microgrid_cost": {
+            "type": "number",
+            "description": "Cost per MW capacity of building (additional) distributed generation, i.e. expanded capacity",
+            "default": 1e30
+          },
+          "microgrid_fixed_cost": {
+            "type": "number",
+            "description": "One-time fixed cost for building (additional) distributed generation, i.e. expanded capacity",
+            "default": 0
+          },
+          "max_microgrid": {
+            "type": "number",
+            "description": "Maximum additional capacity that can be built at this generator.",
+            "default": 0
+          },
+          "is_new": {
+            "type": "boolean",
+            "description": "Flag indicating whether or not new generation can be built",
+            "default": false
+          }
+        },
+        "required": [
+          "id",
+          "node_id",
+          "has_phase",
+          "max_real_phase",
+          "max_reactive_phase"
+        ]
+      }
+    },
+  
+    "scenarios": {
+      "type": "array",
+      "description": "This block contains information about the damage scenarios",
+      "items": {
+        "type": "object",
+        "description": "Each entry in the array contains information about a single damage scenario",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "A unique identifier for the scenario"
+          },
+          "hardened_disabled_lines": {
+            "type": "array",
+            "description": "A list of identifiers for lines that are damaged even after being hardened",
+            "items": {}
+          },
+          "disabled_lines": {
+            "type": "array",
+            "description": "A list of identifiers for lines that are damaged if they are not hardened",
+            "items": {}
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    } 
+  },
+  "required": [
+    "buses",
+    "loads",
+    "lines",
+    "line_codes",
+    "generators",
+    "scenarios"
+  ]
+}
+```
+
 # JSON Output Format
