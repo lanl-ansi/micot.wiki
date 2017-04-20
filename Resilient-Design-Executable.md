@@ -5,3 +5,7 @@
 | | Windows 7                | Windows 10                 | Debian Weeezy                          | Ubuntu 16.04.1 |
 |:---------------| :-------------------------:|:--------------------------:|:--------------------------------------:|:---------------------------------:|
 JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK build 1.7.0_111-2.6.7-2~deb8u1 | OpenJDK version 1.8.0_121|
+
+  * **Windows**
+    1. The windows installation of java does not typically update PATH variable with the location of the java executable. 
+    2. To enable command line execution of java, see http://docs.oracle.com/javase/7/docs/webnotes/install/windows/jdk-installation-windows.html#path
