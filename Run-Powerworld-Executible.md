@@ -129,3 +129,130 @@
 # Supported Modification Inputs
 
 # JSON Output Specifications
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "title": "Run Powerworld output JSON schema",
+  "description": "These schema describes the outpur fields for the JSON schema used by the powerworld application",
+  "properties": {
+    "bus": {
+      "type": "array",
+      "description": "This block describes bus data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single bus",
+        "properties": {
+          "bus_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a bus"
+          },
+          "vm": {
+            "type": "double",
+            "description": "The voltage magnitude for a bus"
+          },
+          "va": {
+            "type": "double",
+            "description": "The voltage angle for a bus"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for a bus"
+          }
+        }
+      }
+    },
+
+   "branch": {
+      "type": "array",
+      "description": "This block describes branch data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single branch",
+        "properties": {
+          "branch_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a branch"
+          },
+          "mw_i": {
+            "type": "double",
+            "description": "MW at the from bus of the branch"
+          },
+          "mw_j": {
+            "type": "double",
+            "description": "MW at the from bus of the branch"
+          },
+          "mvar_i": {
+            "type": "double",
+            "description": "MVAR at the from bus of the branch"
+          },
+          "mvar_j": {
+            "type": "double",
+            "description": "MVAR at the from bus of the branch"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for a bus"
+          }
+        }
+      }
+    },
+
+    "gen": {
+      "type": "array",
+      "description": "This block describes generator data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single generator",
+        "properties": {
+          "gen_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a generator"
+          },
+          "mw": {
+            "type": "double",
+            "description": "The MW output for a generator"
+          },
+          "mvar": {
+            "type": "double",
+            "description": "The MVAR output for a generator"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for a generator"
+          }
+        }
+      }
+    },
+
+
+    "load": {
+      "type": "array",
+      "description": "This block describes load data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single load",
+        "properties": {
+          "load_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a load"
+          },
+          "mw": {
+            "type": "double",
+            "description": "The MW input for a load"
+          },
+          "mvar": {
+            "type": "double",
+            "description": "The MVAR input for a load"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for a load"
+          }
+        }
+      }
+    }
+  }
+}
+```
