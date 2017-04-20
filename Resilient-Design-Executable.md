@@ -10,12 +10,6 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
     1. The windows installation of java does not typically update PATH variable with the location of the java executable. 
     2. To enable command line execution of java, see http://docs.oracle.com/javase/7/docs/webnotes/install/windows/jdk-installation-windows.html#path
 
-2. Install a git command line tool
-
-  * **Linux**
-```
-sudo apt-get install git
-```
   * **Mac** 
     ```
     brew install Caskroom/cask/java
@@ -25,3 +19,11 @@ sudo apt-get install git
     sudo apt install java-common
     sudo apt-get install default-jre
     ```
+
+2. Install a git command line tool
+
+  * **Linux**
+    ```
+    sudo apt-get install git
+    ```
+3. Install cplex, SCIP, and/or Coin-or (see the [README]())
