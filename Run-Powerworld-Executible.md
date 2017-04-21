@@ -136,7 +136,7 @@ Some key additional information about the types of data that can go into the fie
   * Generator: gov.lanl.micot.infrastructure.ep.model.Generator
   * Load: gov.lanl.micot.infrastructure.ep.model.Load
 2. **id** is used to indicate the attribute of the power component used to identify it. This executable currently only supports "POWERWORLD_LEGACY_ID" for identifying powerworld components.
-3. **id_value** Under powerworld, bus ids have the form a single string.  Generator and loads have ids of the form "(bus_id, load_id )" (note the spaces). Branches have ids of the form "(bus_i_id, bus_j_id, circuit_id )" (note the spaces).
+3. **id_value** Under powerworld, bus ids have the form a single string.  Generator and loads have ids of the form "(bus_id,load_id)". Branches have ids of the form "(bus_i_id,bus_j_id,circuit_id)".
 4. **id_type** is used to indicate the type of data used to store the id value (string, double, integer or boolean)
 5. **modification_key** is used to indicated what attribute of an electric power component that will be modified.
   * DESIRED_STATUS: On/off status for a component
