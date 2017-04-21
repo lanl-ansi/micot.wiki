@@ -130,7 +130,24 @@
 
 Some key additional information about the types of data that can go into the fields of the input JSON specification.
 
-1. **component_type** 
+1. **component_type** This is used to indicate what type of electric power component is to be modified.  Choices are
+  * Branch: gov.lanl.micot.infrastructure.ep.model.ElectricPowerFlowConnection
+  * Bus: gov.lanl.micot.infrastructure.ep.model.Bus
+  * Generator: gov.lanl.micot.infrastructure.ep.model.Generator
+  * Load: gov.lanl.micot.infrastructure.ep.model.Load
+2. **id** is used to indicate the attribute of the power component used to identify it. This executable currently only supports "POWERWORLD_LEGACY_ID" for identifying powerworld components.
+3. **id_value** Under powerworld, bus ids have the form a single string.  Generator and loads have ids of the form "(bus_id, load_id )" (note the spaces). Branches have ids of the form "(bus_i_id, bus_j_id, circuit_id )" (note the spaces).
+4. **id_type** is used to indicate the type of data used to store the id value (string, double, integer or boolean)
+5. **modification_key** is used to indicated what attribute of an electric power component that will be modified.
+  * DESIRED_STATUS: On/off status for a component
+  * VOLTAGE_PU: Voltage magnitude of a bus in PU
+  * PHASE_ANGLE: Voltage angle of a bus
+  * ACTUAL_REACTIVE_GENERATION: Reactive power output of a generator
+  * ACTUAL_REAL_GENERATION: Real power output of a generator
+  * ACTUAL_REACTIVE_LOAD: Reactive power consumption of a load
+  * ACTUAL_REAL_LOAD: Real power consumption of a load
+6. **modification_type** indicates the type of data in the modification (string, double, integer, or boolean)
+
 
 # JSON Output Specifications
 
