@@ -170,12 +170,20 @@ Some key additional information about the types of data that can go into the fie
             "description": "The powerworld identifier for a bus"
           },
           "vm": {
-            "type": "double",
-            "description": "The voltage magnitude for a bus in PU"
+            "type": "array",
+            "description": "The voltage magnitude for a bus in KV. The first entry is the lower bound, the middle entry is the actual, and the last entry is the upper bound"
           },
           "base_kv": {
             "type": "double",
             "description": "The base voltage of the bus in KV"
+          },
+          "owner": {
+            "type": "string",
+            "description": "The owner of the bus"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the bus"
           },
           "va": {
             "type": "double",
@@ -199,6 +207,10 @@ Some key additional information about the types of data that can go into the fie
           "branch_i": {
             "type": "string",
             "description": "The powerworld identifier for a branch"
+          },
+          "base_kv": {
+            "type": "double",
+            "description": "The maximum kv on either side of the branch"
           },
           "mw_i": {
             "type": "double",
@@ -236,12 +248,12 @@ Some key additional information about the types of data that can go into the fie
             "description": "The powerworld identifier for a generator"
           },
           "mw": {
-            "type": "double",
-            "description": "The MW output for a generator"
+            "type": "array",
+            "description": "The MW output for a generator. The first entry is the lower bound, the middle entry is the actual, and the last entry is the upper bound"
           },
           "mvar": {
-            "type": "double",
-            "description": "The MVAR output for a generator"
+            "type": "array",
+            "description": "The MVAR output for a generator. The first entry is the lower bound, the middle entry is the actual, and the last entry is the upper bound"
           },
           "status": {
             "type": "boolean",
@@ -250,6 +262,37 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
+
+
+
+
+    "shunt": {
+      "type": "array",
+      "description": "This block describes shunt data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single shunt",
+        "properties": {
+          "shunt_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a shunt"
+          },
+          "bs": {
+            "type": "double",
+            "description": "The shunt susceptance in MVAR"
+          },
+          "gs": {
+            "type": "double",
+            "description": "The shunt conductance in MW"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for a shunt"
+          }
+        }
+      }
+    },
+
 
 
     "load": {
@@ -264,12 +307,12 @@ Some key additional information about the types of data that can go into the fie
             "description": "The powerworld identifier for a load"
           },
           "mw": {
-            "type": "double",
-            "description": "The MW input for a load"
+            "type": "array",
+            "description": "The MW input for a load. The first entry is the minimum, the middle entry is the actual, and the last entry is the maximum."
           },
           "mvar": {
-            "type": "double",
-            "description": "The MVAR input for a load"
+            "type": "array",
+            "description": "The MVAR input for a load. The first entry is the minimum, the middle entry is the actual, and the last entry is maximum"
           },
           "status": {
             "type": "boolean",
