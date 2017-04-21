@@ -171,11 +171,15 @@ Some key additional information about the types of data that can go into the fie
           },
           "vm": {
             "type": "double",
-            "description": "The voltage magnitude for a bus"
+            "description": "The voltage magnitude for a bus in PU"
+          },
+          "base_kv": {
+            "type": "double",
+            "description": "The base voltage of the bus in KV"
           },
           "va": {
             "type": "double",
-            "description": "The voltage angle for a bus"
+            "description": "The voltage angle for a bus in degrees"
           },
           "status": {
             "type": "boolean",
