@@ -470,6 +470,10 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           "type": "number",
           "description": "The cost of the chosen design"
         },
+        "total_load": {
+          "type": "number",
+          "description": "The total load that can be satisfied by the demand (MW)"
+        },
         "lines": {
           "type": "array",
           "description": "This block defines the design solution associated with lines",
@@ -535,6 +539,14 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           "id": {
             "type": "string",
             "description": "The scenario's unique identifier"
+          },
+          "critical_load_met": {
+            "type": "number",
+            "description": "The critical load that is satisfied in this scenario (MW)"
+          },
+          "non_critical_load_met": {
+            "type": "number",
+            "description": "The non critical load that is satisfied in this scenario (MW)"
           },
           "lines": {
             "type": "array",
