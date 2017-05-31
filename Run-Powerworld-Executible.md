@@ -236,6 +236,10 @@ Some key additional information about the types of data that can go into the fie
             "type": "double",
             "description": "MVAR at the from bus of the branch"
           },
+          "rating": {
+            "type": "double",
+            "description": "MVA normal rating for the branch"
+          },
           "status": {
             "type": "boolean",
             "description": "On/off status for a bus"
