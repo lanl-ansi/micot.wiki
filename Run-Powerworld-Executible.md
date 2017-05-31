@@ -169,10 +169,6 @@ Some key additional information about the types of data that can go into the fie
             "type": "string",
             "description": "The powerworld identifier for a bus"
           },
-          "vm": {
-            "type": "array",
-            "description": "The voltage magnitude for a bus in KV. The first entry is the lower bound, the middle entry is the actual, and the last entry is the upper bound"
-          },
           "base_kv": {
             "type": "double",
             "description": "The base voltage of the bus in KV"
@@ -188,6 +184,18 @@ Some key additional information about the types of data that can go into the fie
           "va": {
             "type": "double",
             "description": "The voltage angle for a bus in degrees"
+          },
+          "vm": {
+            "type": "double",
+            "description": "The voltage magnitude for a bus in kv"
+          },
+          "vm_min": {
+            "type": "double",
+            "description": "The minimum voltage magnitude for a bus in kv"
+          },
+          "vm_max": {
+            "type": "double",
+            "description": "The maximum voltage magnitude for a bus in kv"
           },
           "status": {
             "type": "boolean",
