@@ -240,9 +240,17 @@ Some key additional information about the types of data that can go into the fie
             "type": "double",
             "description": "MVA normal rating for the branch"
           },
+          "bus_i": {
+            "type": "string",
+            "description": "From bus id"
+          },
+          "bus_j": {
+            "type": "string",
+            "description": "To bus id"
+          },
           "status": {
             "type": "boolean",
-            "description": "On/off status for a bus"
+            "description": "On/off status for the branch"
           }
         }
       }
@@ -260,12 +268,32 @@ Some key additional information about the types of data that can go into the fie
             "description": "The powerworld identifier for a generator"
           },
           "mw": {
-            "type": "array",
-            "description": "The MW output for a generator. The first entry is the lower bound, the middle entry is the actual, and the last entry is the upper bound"
+            "type": "double",
+            "description": "The MW output for a generator."
+          },
+          "mw_min": {
+            "type": "double",
+            "description": "The minimum MW output for a generator."
+          },
+          "mw_max": {
+            "type": "double",
+            "description": "The maximum MW output for a generator."
           },
           "mvar": {
-            "type": "array",
-            "description": "The MVAR output for a generator. The first entry is the lower bound, the middle entry is the actual, and the last entry is the upper bound"
+            "type": "double",
+            "description": "The MVAR output for a generator."
+          },
+          "mvar_min": {
+            "type": "double",
+            "description": "The minimum MVAR output for a generator."
+          },
+          "mvar_max": {
+            "type": "double",
+            "description": "The maximum MVAR output for a generator."
+          },
+          "bus": {
+            "type": "string",
+            "description": "The bus of the generator"
           },
           "status": {
             "type": "boolean",
