@@ -347,12 +347,32 @@ Some key additional information about the types of data that can go into the fie
             "description": "The powerworld identifier for a load"
           },
           "mw": {
-            "type": "array",
-            "description": "The MW input for a load. The first entry is the minimum, the middle entry is the actual, and the last entry is the maximum."
+            "type": "double",
+            "description": "The MW input for a load."
+          },
+          "mw_min": {
+            "type": "double",
+            "description": "The minimum MW input for a load."
+          },
+          "mw_max": {
+            "type": "double",
+            "description": "The maximum MW input for a load."
           },
           "mvar": {
-            "type": "array",
-            "description": "The MVAR input for a load. The first entry is the minimum, the middle entry is the actual, and the last entry is maximum"
+            "type": "double",
+            "description": "The MVAR input for a load."
+          },
+          "mvar_min": {
+            "type": "double",
+            "description": "The minimum MVAR input for a load."
+          },
+          "mvar_max": {
+            "type": "double",
+            "description": "The maximum MVAR input for a load."
+          },
+          "bus": {
+            "type": "string",
+            "description": "The bus of the load."
           },
           "status": {
             "type": "boolean",
