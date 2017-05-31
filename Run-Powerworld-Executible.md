@@ -237,8 +237,8 @@ Some key additional information about the types of data that can go into the fie
             "description": "MVAR at the from bus of the branch"
           },
           "rating": {
-            "type": "double",
-            "description": "MVA normal rating for the branch"
+            "type": "double/string",
+            "description": "MVA normal rating for the branch. Keyword infinity used for infinite rating"
           },
           "bus_i": {
             "type": "string",
@@ -332,6 +332,74 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
+
+
+
+   "transformer": {
+      "type": "array",
+      "description": "This block describes transformer data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single branch",
+        "properties": {
+          "branch_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a branch"
+          },
+          "base_kv_i": {
+            "type": "double",
+            "description": "The kv on the i side"
+          },
+          "base_kv_i": {
+            "type": "double",
+            "description": "The kv on the j side"
+          },
+          "mw_i": {
+            "type": "double",
+            "description": "MW at the from bus of the branch"
+          },
+          "mw_j": {
+            "type": "double",
+            "description": "MW at the from bus of the branch"
+          },
+          "mvar_i": {
+            "type": "double",
+            "description": "MVAR at the from bus of the branch"
+          },
+          "mvar_j": {
+            "type": "double",
+            "description": "MVAR at the from bus of the branch"
+          },
+          "ratio": {
+            "type": "double",
+            "description": "Transformer tap ratio"
+          },
+          "shift": {
+            "type": "double",
+            "description": "Transformer phase shift"
+          },
+          "rating": {
+            "type": "double/string",
+            "description": "MVA normal rating for the branch. Keyword infinity used for infinite rating"
+          },
+          "bus_i": {
+            "type": "string",
+            "description": "From bus id"
+          },
+          "bus_j": {
+            "type": "string",
+            "description": "To bus id"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for the branch"
+          }
+        }
+      }
+    },
+
+
+
 
 
 
