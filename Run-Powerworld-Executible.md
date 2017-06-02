@@ -306,7 +306,7 @@ Some key additional information about the types of data that can go into the fie
 
 
 
-    "shunt": {
+    "fixed_shunt": {
       "type": "array",
       "description": "This block describes shunt data solutions from a power flow solve",
       "items": {
@@ -325,6 +325,10 @@ Some key additional information about the types of data that can go into the fie
             "type": "double",
             "description": "The shunt conductance in MW"
           },
+          "bus": {
+            "type": "string",
+            "description": "The bus of the shunt"
+          }
           "status": {
             "type": "boolean",
             "description": "On/off status for a shunt"
@@ -332,6 +336,39 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
+
+
+    "switched_shunt": {
+      "type": "array",
+      "description": "This block describes shunt data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single shunt",
+        "properties": {
+          "shunt_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a shunt"
+          },
+          "bs": {
+            "type": "double",
+            "description": "The shunt susceptance in MVAR"
+          },
+          "gs": {
+            "type": "double",
+            "description": "The shunt conductance in MW"
+          },
+          "bus": {
+            "type": "string",
+            "description": "The bus of the shunt"
+          }
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for a shunt"
+          }
+        }
+      }
+    },
+
 
 
 
