@@ -256,6 +256,104 @@ Some key additional information about the types of data that can go into the fie
       }
     },
 
+
+   "tt_dc_line": {
+      "type": "array",
+      "description": "This block describes DC two terminal line data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single two terminal line",
+        "properties": {
+          "tt_dc_line_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a dc line"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the dc line"
+          },
+          "mw_i": {
+            "type": "double",
+            "description": "MW at the from bus of the line (inverter)"
+          },
+          "mw_j": {
+            "type": "double",
+            "description": "MW at the from bus of the line (rectifier)"
+          },
+          "mvar_i": {
+            "type": "double",
+            "description": "MVAR at the from bus of the line (inverter)"
+          },
+          "mvar_j": {
+            "type": "double",
+            "description": "MVAR at the from bus of the line (rectifier)"
+          },
+          "bus_i": {
+            "type": "string",
+            "description": "From bus id"
+          },
+          "bus_j": {
+            "type": "string",
+            "description": "To bus id"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for the line"
+          }
+        }
+      }
+    },
+
+
+
+   "vsc_dc_line": {
+      "type": "array",
+      "description": "This block describes DC voltage source line data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single voltage source line",
+        "properties": {
+          "vsc_dc_line_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a dc line"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the dc line"
+          },
+          "mw_i": {
+            "type": "double",
+            "description": "MW at the from bus of the line"
+          },
+          "mw_j": {
+            "type": "double",
+            "description": "MW at the from bus of the line"
+          },
+          "mvar_i": {
+            "type": "double",
+            "description": "MVAR at the from bus of the line"
+          },
+          "mvar_j": {
+            "type": "double",
+            "description": "MVAR at the from bus of the line"
+          },
+          "bus_i": {
+            "type": "string",
+            "description": "From bus id"
+          },
+          "bus_j": {
+            "type": "string",
+            "description": "To bus id"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for the line"
+          }
+        }
+      }
+    },
+
+
     "gen": {
       "type": "array",
       "description": "This block describes generator data solutions from a power flow solve",
