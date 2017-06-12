@@ -173,9 +173,13 @@ Some key additional information about the types of data that can go into the fie
             "type": "double",
             "description": "The base voltage of the bus in KV"
           },
+          "is_ac": {
+            "type": "boolean",
+            "description": "Whether or not the bus is and AC or DC bus"
+          },
           "owner": {
             "type": "string",
-            "description": "The owner of the bus"
+            "description": "The owner of the bus (AC buses only)"
           },
           "name": {
             "type": "string",
@@ -183,7 +187,7 @@ Some key additional information about the types of data that can go into the fie
           },
           "va": {
             "type": "double",
-            "description": "The voltage angle for a bus in degrees"
+            "description": "The voltage angle for a bus in degrees (AC buses only)"
           },
           "vm": {
             "type": "double",
@@ -191,11 +195,11 @@ Some key additional information about the types of data that can go into the fie
           },
           "vm_min": {
             "type": "double",
-            "description": "The minimum voltage magnitude for a bus in kv"
+            "description": "The minimum voltage magnitude for a bus in kv (AC buses only)"
           },
           "vm_max": {
             "type": "double",
-            "description": "The maximum voltage magnitude for a bus in kv"
+            "description": "The maximum voltage magnitude for a bus in kv (AC buses only)"
           },
           "status": {
             "type": "boolean",
@@ -303,6 +307,52 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
+
+
+
+   "mt_dc_line": {
+      "type": "array",
+      "description": "This block describes DC two terminal line data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single multi terminal line",
+        "properties": {
+          "mt_dc_line_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a dc line"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the dc line"
+          },
+          "mw": {
+            "type": "double",
+            "description": "MW on the line"
+          },
+          "mvar": {
+            "type": "double",
+            "description": "MVAR on the line"
+          },
+          "bus_i": {
+            "type": "string",
+            "description": "From bus id (AC bus)"
+          },
+          "bus_j": {
+            "type": "string",
+            "description": "To bus id (DC bus)"
+          },
+          "status": {
+            "type": "boolean",
+            "description": "On/off status for the line"
+          }
+        }
+      }
+    },
+
+
+
+
+
 
 
 
