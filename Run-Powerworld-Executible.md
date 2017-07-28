@@ -57,7 +57,9 @@
                       "gov.lanl.micot.infrastructure.ep.model.ElectricPowerFlowConnection", 
                       "gov.lanl.micot.infrastructure.ep.model.Bus", 
                       "gov.lanl.micot.infrastructure.ep.model.Generator", 
-                      "gov.lanl.micot.infrastructure.ep.model.Load"
+                      "gov.lanl.micot.infrastructure.ep.model.Load",
+                      "gov.lanl.micot.infrastructure.ep.model.ShuntCapacitor",
+                      "gov.lanl.micot.infrastructure.ep.model.SwitchedShuntCapacitor"
                     ]  
           },
           "id": {
@@ -135,6 +137,9 @@ Some key additional information about the types of data that can go into the fie
   * Bus: gov.lanl.micot.infrastructure.ep.model.Bus
   * Generator: gov.lanl.micot.infrastructure.ep.model.Generator
   * Load: gov.lanl.micot.infrastructure.ep.model.Load
+  * Shunt: gov.lanl.micot.infrastructure.ep.model.ShuntCapacitor
+  * Switched Shunt: gov.lanl.micot.infrastructure.ep.model.SwitchedShuntCapacitor
+
 2. **id** is used to indicate the attribute of the power component used to identify it. This executable currently only supports "POWERWORLD_LEGACY_ID" for identifying powerworld components.
 3. **id_value** Under powerworld, bus ids have the form a single string.  Generator and loads have ids of the form "(bus_id,load_id)". Branches have ids of the form "(bus_i_id,bus_j_id,circuit_id)".
 4. **id_type** is used to indicate the type of data used to store the id value (string, double, integer or boolean)
@@ -170,8 +175,17 @@ Some key additional information about the types of data that can go into the fie
 
     "simulation_status": {
        "type": "string",
-       "description": "The status of the simulation"
+       "description": "The status of the simulation",
+       "enum": [ 
+                      "CONVERGED_SOLUTION", 
+                      "NON_CONVERGED_SOLUTION", 
+                      "RESTART_SOLUTION", 
+                      "ERROR_SOLUTION"
+               ]  
     },
+
+
+
 
     "bus": {
       "type": "array",
