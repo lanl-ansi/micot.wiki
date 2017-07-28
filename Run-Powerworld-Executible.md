@@ -184,9 +184,6 @@ Some key additional information about the types of data that can go into the fie
                ]  
     },
 
-
-
-
     "bus": {
       "type": "array",
       "description": "This block describes bus data solutions from a power flow solve",
