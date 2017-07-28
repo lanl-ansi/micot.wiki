@@ -156,8 +156,23 @@ Some key additional information about the types of data that can go into the fie
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "title": "Run Powerworld output JSON schema",
-  "description": "These schema describes the outpur fields for the JSON schema used by the powerworld application",
+  "description": "These schema describes the output fields for the JSON schema used by the powerworld application",
   "properties": {
+    "total_time": {
+       "type": "double",
+       "description": "The total time in CPU minutes spent running powerworld"
+    },
+
+    "simulation_time": {
+       "type": "double",
+       "description": "The time in CPU minutes spent running powerworld's AC simulation"
+    },
+
+    "simulation_status": {
+       "type": "string",
+       "description": "The status of the simulation"
+    },
+
     "bus": {
       "type": "array",
       "description": "This block describes bus data solutions from a power flow solve",
@@ -260,7 +275,6 @@ Some key additional information about the types of data that can go into the fie
       }
     },
 
-
    "tt_dc_line": {
       "type": "array",
       "description": "This block describes DC two terminal line data solutions from a power flow solve",
@@ -308,8 +322,6 @@ Some key additional information about the types of data that can go into the fie
       }
     },
 
-
-
    "mt_dc_line": {
       "type": "array",
       "description": "This block describes DC two terminal line data solutions from a power flow solve",
@@ -348,13 +360,6 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
-
-
-
-
-
-
-
 
    "vsc_dc_line": {
       "type": "array",
@@ -403,7 +408,6 @@ Some key additional information about the types of data that can go into the fie
       }
     },
 
-
     "gen": {
       "type": "array",
       "description": "This block describes generator data solutions from a power flow solve",
@@ -451,9 +455,6 @@ Some key additional information about the types of data that can go into the fie
       }
     },
 
-
-
-
     "fixed_shunt": {
       "type": "array",
       "description": "This block describes shunt data solutions from a power flow solve",
@@ -485,7 +486,6 @@ Some key additional information about the types of data that can go into the fie
       }
     },
 
-
     "switched_shunt": {
       "type": "array",
       "description": "This block describes shunt data solutions from a power flow solve",
@@ -516,9 +516,6 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
-
-
-
 
    "transformer": {
       "type": "array",
@@ -582,11 +579,6 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
-
-
-
-
-
 
     "load": {
       "type": "array",
