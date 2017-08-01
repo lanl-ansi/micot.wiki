@@ -579,6 +579,10 @@ Some key additional information about the types of data that can go into the fie
             "type": "string",
             "description": "From bus id"
           },
+          "3_winding_i": {
+            "type": "string",
+            "description": "optional id of the three winding transformer of this transformer"
+          },
           "bus_j": {
             "type": "string",
             "description": "To bus id"
@@ -590,6 +594,40 @@ Some key additional information about the types of data that can go into the fie
         }
       }
     },
+
+
+   "three_winding_transformer": {
+      "type": "array",
+      "description": "This block describes three winding transformer data solutions from a power flow solve",
+      "items": {
+        "type": "object",
+        "description": "Each entry here contains information about a single three winding transformer",
+        "properties": {
+          "3_winding_i": {
+            "type": "string",
+            "description": "The powerworld identifier for a three winding transformer"
+          },
+          "bus_primary": {
+            "type": "string",
+            "description": "Primary bus id"
+          },
+          "bus_secondary": {
+            "type": "string",
+            "description": "Secondary bus id"
+          },
+          "bus_tertiary": {
+            "type": "string",
+            "description": "Tertiary bus id"
+          },
+          "bus_star": {
+            "type": "string",
+            "description": "Star bus id"
+          }
+        }
+      }
+    },
+
+
 
     "load": {
       "type": "array",
