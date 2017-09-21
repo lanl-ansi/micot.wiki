@@ -407,7 +407,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "is_new": {
             "type": "boolean",
-            "description": "Flag indicating whether or not new generation can be built",
+            "description": "Flag indicating whether or not this is a new generator",
             "default": false
           }
         },
