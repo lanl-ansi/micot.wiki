@@ -132,11 +132,6 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
               "description": "Entries of the array",
               "default": true
             }
-          },
-          "has_generator": {
-            "type": "boolean",
-            "description": "Flag indicating whether or not the bus has a generator.",
-            "default": false
           }
         },
         "required": [
