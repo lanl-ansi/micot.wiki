@@ -97,13 +97,13 @@
                 "type": "string",
                 "description": "The attribute to modify of the component",
                 "enum": [ 
-                          "DESIRED_STATUS",
+                          "STATUS",
                           "VOLTAGE_PU",
                           "PHASE_ANGLE",
-                          "ACTUAL_REACTIVE_GENERATION",
-                          "ACTUAL_REAL_GENERATION",
-                          "ACTUAL_REACTIVE_LOAD",
-                          "ACTUAL_REAL_LOAD"
+                          "REACTIVE_GENERATION",
+                          "REAL_GENERATION",
+                          "REACTIVE_LOAD",
+                          "REAL_LOAD"
                         ]
               },
               "modification_value": {
@@ -144,13 +144,13 @@ Some key additional information about the types of data that can go into the fie
 3. **id_value** Under powerworld, bus ids have the form a single string.  Generator and loads have ids of the form "(bus_id,load_id)". Branches have ids of the form "(bus_i_id,bus_j_id,circuit_id)".
 4. **id_type** is used to indicate the type of data used to store the id value (string, double, integer or boolean)
 5. **modification_key** is used to indicated what attribute of an electric power component that will be modified.
-  * DESIRED_STATUS: On/off status for a component
+  * STATUS: On/off status for a component
   * VOLTAGE_PU: Voltage magnitude of a bus in PU
   * PHASE_ANGLE: Voltage angle of a bus
-  * ACTUAL_REACTIVE_GENERATION: Reactive power output of a generator
-  * ACTUAL_REAL_GENERATION: Real power output of a generator
-  * ACTUAL_REACTIVE_LOAD: Reactive power consumption of a load
-  * ACTUAL_REAL_LOAD: Real power consumption of a load
+  * REACTIVE_GENERATION: Reactive power output of a generator
+  * REAL_GENERATION: Real power output of a generator
+  * REACTIVE_LOAD: Reactive power consumption of a load
+  * REAL_LOAD: Real power consumption of a load
 6. **modification_type** indicates the type of data in the modification (string, double, integer, or boolean)
 
 
