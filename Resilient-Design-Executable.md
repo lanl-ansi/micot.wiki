@@ -68,11 +68,6 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
       "description": "This is a number between 0 and 1 indicates percentage of damage scenarios where the critical and total load met constraints must be met",
       "default": 1.0
     },
-    "mva_base": {
-      "type": "number",
-      "description": "The MVA base for the power system",
-      "default": 100
-    },
     "algorithm": {
       "type": "string",
       "description": "Choice of algorithm to run. miqp=full mixed integer model. sbd=scenario based decomposition. vns=variable neighborhood search",
@@ -165,18 +160,18 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "max_real_phase": {
             "type": "array",
-            "description": "Maximum or desired real load in MW",
+            "description": "Maximum or desired real load in per unit",
             "items": {
               "type": "number",
-              "description": "A 3 entry array indicating the phase real load in MW"
+              "description": "A 3 entry array indicating the phase real load in per unit"
             }
           },
           "max_reactive_phase": {
             "type": "array",
-            "description": "Maximum or desired reactive load in MVA",
+            "description": "Maximum or desired reactive load in per unit",
             "items": {
               "type": "number",
-              "description": "A 3 entry array indicating the phase reactive load in MVA."
+              "description": "A 3 entry array indicating the phase reactive load in per unit."
             }
           },
           "is_critical": {
@@ -224,7 +219,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "capacity": {
             "type": "number",
-            "description": "MVA capacity of the line",
+            "description": "per unit capacity of the line",
             "default": 1e30
           },
           "length": {
@@ -371,7 +366,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "max_real_phase": {
             "type": "array",
-            "description": "Existing maximum real power output of the generator for each phase in MW",
+            "description": "Existing maximum real power output of the generator for each phase in per unit",
             "items": {
               "type": "number",
               "default": 1.7976931348623e+308
@@ -379,7 +374,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "max_reactive_phase": {
             "type": "array",
-            "description": "Existing maximum raective power output of the generator for each phase in MVA",
+            "description": "Existing maximum raective power output of the generator for each phase in per unit",
             "items": {
               "type": "number",
               "default": 1.7976931348623e+308
@@ -387,7 +382,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "microgrid_cost": {
             "type": "number",
-            "description": "Cost per MW capacity of building (additional) distributed generation, i.e. expanded capacity",
+            "description": "Cost of per unit capacity of building (additional) distributed generation, i.e. expanded capacity",
             "default": 1e30
           },
           "microgrid_fixed_cost": {
@@ -473,7 +468,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
         },
         "total_load": {
           "type": "number",
-          "description": "The total load that can be satisfied by the demand (MW)"
+          "description": "The total load that can be satisfied by the demand (per unit)"
         },
         "lines": {
           "type": "array",
@@ -513,7 +508,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
             "properties": {
               "id": {
                 "type": "string",
-                "description": "The unique identider for the generator"
+                "description": "The unique identifier for the generator"
               },
               "built_capacity": {
                 "type": "number",
@@ -543,11 +538,11 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "critical_load_met": {
             "type": "number",
-            "description": "The critical load that is satisfied in this scenario (MW)"
+            "description": "The critical load that is satisfied in this scenario (per unit)"
           },
           "non_critical_load_met": {
             "type": "number",
-            "description": "The non critical load that is satisfied in this scenario (MW)"
+            "description": "The non critical load that is satisfied in this scenario (per unit)"
           },
           "lines": {
             "type": "array",
@@ -609,14 +604,14 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
                 },
                 "real_phase": {
                   "type": "array",
-                  "description": "Real output of the generator (3 phases)",
+                  "description": "Real output of the generator (3 phases) in per unit",
                   "items": {
                     "type": "number"
                   }
                 },
                 "reactive_phase": {
                   "type": "array",
-                  "description": "Reactive output of the generator (3 phases)",
+                  "description": "Reactive output of the generator (3 phases) in per unit",
                   "items": {
                     "type": "number"
                   }
@@ -642,14 +637,14 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
                 },
                 "real_phase": {
                   "type": "array",
-                  "description": "The 3 phase real consumption",
+                  "description": "The 3 phase real consumption in per unit",
                   "items": {
                     "type": "number"
                   }
                 },
                 "reactive_phase": {
                   "type": "array",
-                  "description": "The 3 phase reactive consumption",
+                  "description": "The 3 phase reactive consumption in per unit",
                   "items": {
                     "type": "number"
                   }
