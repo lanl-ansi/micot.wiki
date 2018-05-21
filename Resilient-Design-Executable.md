@@ -78,7 +78,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
       "type": "string",
       "description": "Choice of power flow to use. network_flow=network flow model. lindist_flow=linearized dist flow",
       "enum": ["network_flow", "lindist_flow"],
-      "default": "network_flow"
+      "default": "lindist_flow"
     },
     "solver": {
       "type": "string",
