@@ -424,12 +424,17 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
           },
           "hardened_disabled_lines": {
             "type": "array",
-            "description": "A list of identifiers for lines that are damaged even after being hardened",
+            "description": "A list of identifiers for electric power lines that are damaged even after being hardened",
+            "items": {}
+          },
+         "disabled_communication_lines": {
+            "type": "array",
+            "description": "A list of identifiers for communication lines that are damaged if they are not hardened",
             "items": {}
           },
           "disabled_lines": {
             "type": "array",
-            "description": "A list of identifiers for lines that are damaged if they are not hardened",
+            "description": "A list of identifiers for electric power lines that are damaged if they are not hardened",
             "items": {}
           }
         },
