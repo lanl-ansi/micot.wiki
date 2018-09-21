@@ -86,6 +86,11 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
       "enum": ["cplex", "scip", "bonmin"],
       "default": "scip"
     },
+    "solver_iteration_timeout": {
+      "type": "float",
+      "description": "Maximum CPU seconds to spend on an iteration of the algorithm",
+      "default": infinity
+    },
     "phase_variation": {
       "type": "number",
       "minimum": 0,
