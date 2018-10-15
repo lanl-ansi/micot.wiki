@@ -43,7 +43,17 @@ RDT can be tested using the examples included in the git repository checked out 
     java -jar micot-rdt.jar -c lpnorm/example.json -e out.json
     ```
 
-The -c flag is a required field that points at the location of the RDT input file. The -e flag is a required field that points at the location where RDT will save the output. The -h flag can be used to generate a help of all the command line arguments.
+```code
+required arguments:
+  -c               file name for the RDT input file
+  -e               file name for the output of the results
+
+optional arguments:
+  -bs              filename for bus results in shapefile format
+  -gs              filename for generator results in shapefile format
+  -ls              filename for load results in shapefile format
+  -brs             filename for branch results in shapefile format
+```
 
 # JSON Input Format
 
