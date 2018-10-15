@@ -33,6 +33,8 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
     git clone https://github.com/lanl-ansi/micot-application-rdt.git
     ```
 
+or download it direction from https://github.com/lanl-ansi/micot/blob/master/target/micot-rdt.jar
+
 # Resilient Design Executable Usage
 
 RDT can be tested using the examples included in the git repository checked out during the installation.  For example:
