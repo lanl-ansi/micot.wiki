@@ -32,11 +32,16 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
     ```
     git clone https://github.com/lanl-ansi/micot-application-rdt.git
     ```
-5. Test RDT using the examples included in the git repository checked out in step 4 (using the micot-rdt.jar file that was checked out)
+
+# Resilient Design Executable Usage
+
+RDT can be tested using the examples included in the git repository checked out during the installation.  For example:
+
     ```
     java -jar micot-rdt.jar -c lpnorm/example.json -e out.json
     ```
-6. The -c is a required field that points at the location of the RDT input file. The -e is a required field that points at the location where RDT will save the output. The command -h can be used to generate a help of all the command line arguments.
+
+The -c flag is a required field that points at the location of the RDT input file. The -e flag is a required field that points at the location where RDT will save the output. The -h flag can be used to generate a help of all the command line arguments.
 
 # JSON Input Format
 
