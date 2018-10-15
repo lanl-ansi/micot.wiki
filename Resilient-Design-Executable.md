@@ -36,7 +36,7 @@ JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK
     ```
     java -jar micot-rdt.jar -c lpnorm/example.json -e out.json
     ```
-6. The -c is a required field that points at the location of the RDT input file. -e is an optional field that points at the location where RDT will save the output. The default is out.json
+6. The -c is a required field that points at the location of the RDT input file. The -e is a required field that points at the location where RDT will save the output. The command -h can be used to generate a help of all the command line arguments.
 
 # JSON Input Format
 
