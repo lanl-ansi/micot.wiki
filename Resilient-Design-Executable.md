@@ -53,6 +53,11 @@ optional arguments:
   -gs              filename for generator results in shapefile format
   -ls              filename for load results in shapefile format
   -brs             filename for branch results in shapefile format
+  -bj              filename for bus results in geoJSON format
+  -gj              filename for generator results in geoJSON format
+  -lj              filename for load results in geoJSON format
+  -brj             filename for branch results in geoJSON format
+
 ```
 
 # JSON Input Format
