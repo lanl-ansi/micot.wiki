@@ -667,16 +667,30 @@ optional arguments:
                   "type": "string",
                   "description": "The unique id"
                 },
-                "real_phase": {
+                "real_served": {
                   "type": "array",
                   "description": "The 3 phase real consumption in per unit",
                   "items": {
                     "type": "number"
                   }
                 },
-                "reactive_phase": {
+                "reactive_served": {
                   "type": "array",
                   "description": "The 3 phase reactive consumption in per unit",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "real_unserved": {
+                  "type": "array",
+                  "description": "The 3 phase real demand not served in per unit",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "reactive_unserved": {
+                  "type": "array",
+                  "description": "The 3 phase reactive demand not served in per unit",
                   "items": {
                     "type": "number"
                   }
