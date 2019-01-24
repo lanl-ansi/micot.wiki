@@ -59,8 +59,13 @@ optional arguments:
   -brj             filename for branch results in geoJSON format
 
 ```
+# Input Format
 
-# JSON Input Format
+Todo
+
+## JSON Input Format
+
+The more formal input format is as follows
 
 ```json
 {
