@@ -427,11 +427,6 @@ The more formal input format is as follows
             "description": "One-time fixed cost for building (additional) distributed generation, i.e. expanded capacity",
             "default": 0
           },
-          "max_microgrid": {
-            "type": "number",
-            "description": "Capacity of the generator to be built.",
-            "default": 0
-          },
           "is_new": {
             "type": "boolean",
             "description": "Flag indicating whether or not this is a new generator",
