@@ -88,13 +88,6 @@ The more formal input format is as follows
       "description": "This is a number between 0 and 1 indicates the percentage of non-critical load that must be met in each damage scenario",
       "default": 0.5
     },
-    "chance_constraint": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1,
-      "description": "This is a number between 0 and 1 indicates percentage of damage scenarios where the critical and total load met constraints must be met",
-      "default": 1.0
-    },
     "fidelity": {
       "type": "number",
       "minimum": 1,
@@ -183,8 +176,7 @@ The more formal input format is as follows
           "id"
         ]
       }
-    },
-  
+    },  
     "loads": {
       "type": "array",
       "description": "This block describes the loads of the power system.",
@@ -430,19 +422,14 @@ The more formal input format is as follows
               "default": 1.7976931348623e+308
             }
           },
-          "microgrid_cost": {
-            "type": "number",
-            "description": "Cost of per unit capacity of building (additional) distributed generation, i.e. expanded capacity",
-            "default": 1e30
-          },
-          "microgrid_fixed_cost": {
+        "microgrid_fixed_cost": {
             "type": "number",
             "description": "One-time fixed cost for building (additional) distributed generation, i.e. expanded capacity",
             "default": 0
           },
           "max_microgrid": {
             "type": "number",
-            "description": "Maximum additional capacity that can be built at this generator.",
+            "description": "Capacity of the generator to be built.",
             "default": 0
           },
           "is_new": {
