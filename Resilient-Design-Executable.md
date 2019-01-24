@@ -90,6 +90,13 @@ optional arguments:
       "description": "This is a number between 0 and 1 indicates percentage of damage scenarios where the critical and total load met constraints must be met",
       "default": 1.0
     },
+    "fidelity": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Meta argument for the algorithm and modeling choices that controls high vs. low fidelity and computation requirements. 1 is the fastest approach, but lowest fidelity",
+      "default": "sbd"
+    },
     "algorithm": {
       "type": "string",
       "description": "Choice of algorithm to run. miqp=full mixed integer model. sbd=scenario based decomposition. vns=variable neighborhood search",
