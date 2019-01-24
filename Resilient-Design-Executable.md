@@ -95,19 +95,30 @@ optional arguments:
       "minimum": 1,
       "maximum": 5,
       "description": "Meta argument for the algorithm and modeling choices that controls high vs. low fidelity and computation requirements. 1 is the fastest approach, but lowest fidelity",
-      "default": "sbd"
+      "default": 1
     },
     "algorithm": {
       "type": "string",
       "description": "Choice of algorithm to run. miqp=full mixed integer model. sbd=scenario based decomposition. vns=variable neighborhood search",
-      "enum": ["miqp", "sbd", "vns"],
-      "default": "sbd"
+      "enum": ["miqp", "sbd", "vns", "heuristic"],
+      "default": "heuristic if fidelity = 1-3. sbd otherwise"
     },
     "power_flow": {
       "type": "string",
       "description": "Choice of power flow to use. network_flow=network flow model. lindist_flow=linearized dist flow",
       "enum": ["network_flow", "lindist_flow"],
-      "default": "lindist_flow"
+      "default": "network_flow if fidelity = 1-2. lindist_flow otherwise"
+    },
+    "cycle_model": {
+      "type": "string",
+      "description": "Choice of how to model cycle constraints. none=none. enumeration=completely enumerates all cycles. Best representation, but may require an exponential number of constraints. flow=uses a flow model to remove cycles. This is the most compact representation, but the solvers are not as good.",
+      "enum": ["none", "enumeration", "flow"],
+      "default": "none if fidelity = 1-4. flow otherwise"
+    },
+    "is_discrete": {
+      "type": "boolean",
+      "description": "Choice of how to model design variables (continuous or discrete)",
+      "default": "false if fidelity = 1. true otherwise"
     },
     "solver": {
       "type": "string",
