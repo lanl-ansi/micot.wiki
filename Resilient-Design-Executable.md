@@ -100,7 +100,19 @@ power_flow                This is a parameter to tell RDT which model of power
                           the "fidelity" parameter ,  When "fidelity=1,2" the
                           default for this parameter is "network_flow".  
                           "lindist_flow" is used when "fidelity=3,4,5"
-cycle_model
+cycle_model               This is a parameter to tell RDT which model of cycle
+                          constraints to use. The setting "none" is used if
+                          networks are all allowed operate with loops.  The
+                          setting "enumeration" is used if the optimization
+                          model enumerates all possible cycles and posts 
+                          explicit constraints eliminating each constraint.
+                          This is the best model to use, but the it requires
+                          a potentially exponential number of constraints.
+                          The setting "flow" is used to to enforce cycle 
+                          constraints through a network flow representation.
+                          It does not require an exponential number of 
+                          constraints but is less efficient for optimization
+                          solvers.
 is_discrete
 solver
 solver_iteration_timeout
