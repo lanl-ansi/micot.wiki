@@ -75,8 +75,13 @@ total_load_met            This is a number between 0 and 1 that is used in resil
                           amount of total load that must be met in each damage 
                           scenario. The parameter is optional and the default value 
                           is .5
-fidelity
-algorithm
+fidelity                  This is a high level RDT configuration parameter that is
+                          used to control RDT model fidelity vs. computational time
+                          for running RDT. It is a number between 1 and 5.  1 has
+                          the lowest fidelity but is the fastest running.  5 has
+                          the highest fidelity but could require significant 
+                          computation time. The default is 1.
+algorithm 
 power_flow
 cycle_model
 is_discrete
