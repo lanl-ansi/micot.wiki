@@ -137,6 +137,19 @@ phase_variation           This is a parameter that controls how imbalanced the
                           between 0 and 1. The default is 0.15.
 ```
 
+The buses (nodes) are defined with the following parameters
+
+```code
+
+id                        A string that uniquely identifies the bus
+min_voltage               The minimum voltage level at the bus in p.u.
+max_voltage               The maximum voltage level at the bus in p.u.
+ref_voltage               The reference voltage level at the bus in p.u.
+has_phase                 An array of whether or not a bus has a phase
+
+```
+
+
 ## JSON Input Format
 
 The more formal input format is as follows
