@@ -166,6 +166,38 @@ The generators (power consumption points) are defined with the following paramet
 
 ```code
 
+id                        A string that uniquely identifies the generator
+node_id                   The id of the node (bus) the generator is connected to
+has_phase                 An array of whether or not a generator has a phase
+max_real_phase            An array of the maximum active generation in each phase
+max_reactive_phase        An array of the maximum reactive generation in each phase
+microgrid_cost            The cost for building the generator
+is_new                    Boolean to indicate whether or not this generator has to
+                          be built.
+
+```
+
+The lines are defined with the following parameters
+
+```code
+
+id                        A string that uniquely identifies the line
+node1_id                  The id of one node (bus) the line is connected to
+node2_id                  The id of one node (bus) the line is connected to
+has_phase                 An array of whether or not a line carries a phase
+capacity                  per unit capacity of the line 
+length                    per unit length of the line 
+num_phases                The number of phases the line carries
+is_transformer            Whether or the line is a transformer
+line_code                 Id of the line code for the line
+construction_cost         The construction cost for building this line
+harden_cost               The hardening cost for the line
+switch_cost               The cost for building a switch at the line
+is_new                    Boolean for indicating if the line needs to be built
+can_harden                Boolean for indicating if the line can be hardened
+can_add_switch            Boolean for indicating if a switch can be added
+has_switch                Boolean for if a switch is already on the line
+
 ```
 
 ## JSON Input Format
@@ -527,7 +559,7 @@ The more formal input format is as follows
               "default": 1.7976931348623e+308
             }
           },
-        "microgrid_fixed_cost": {
+        "microgrid_cost": {
             "type": "number",
             "description": "One-time fixed cost for building (additional) distributed generation, i.e. expanded capacity",
             "default": 0
