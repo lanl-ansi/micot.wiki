@@ -683,6 +683,49 @@ built_capacity             The capacity of the built generator (0 if
                            the generator is not built)
 ```
 
+The scenario solutions in include the following results for each bus.
+
+```code
+
+id                         The unique identifier of the bus.
+voltage                    The three phase voltage magnitude for the bus
+
+```
+
+The scenario solutions in include the following results for each line.
+
+```code
+
+id                         The unique identifier of the line.
+in_use                     Boolean for whether or not the line is in use
+
+```
+
+
+The scenario solutions in include the following results for each load.
+
+```code
+
+id                         The unique identifier of the load.
+real_served                The 3 phase real consumption in per unit 
+reactive_served            The 3 phase reactive consumption in per unit 
+real_unserved              The 3 phase real demand not served in per unit 
+reactive_unserved          The 3 phase reactive demand not served in per unit 
+
+```
+
+The scenario solutions in include the following results for each generator.
+
+```code
+
+id                         The unique identifier of the generator.
+real_phase                 Real output of the generator (3 phases) in per unit 
+reactive_phase             Reactive output of the generator (3 phases) in per unit 
+
+```
+
+
+
 
 ## JSON Output Format
 
