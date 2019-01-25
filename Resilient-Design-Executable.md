@@ -200,6 +200,20 @@ has_switch                Boolean for if a switch is already on the line
 
 ```
 
+The line codes are defined with the following parameters
+
+```code
+
+line code                    A string that uniquely identifies the line code
+num_phases                   Number of phases for the line code
+rmatrix                      An array of the resistance terms for the line 
+                             (per length, per unit). 
+xmatrix                      An array of the reactance terms for the line 
+                             (per length, per unit). 
+
+```
+
+
 ## JSON Input Format
 
 The more formal input format is as follows
