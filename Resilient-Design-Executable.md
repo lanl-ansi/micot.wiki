@@ -81,7 +81,8 @@ fidelity                  This is a high level RDT configuration parameter that 
                           the lowest fidelity but is the fastest running.  5 has
                           the highest fidelity but could require significant 
                           computation time. The default is 1.
-algorithm 
+algorithm                 This is a parameter to tell RDT which optimization 
+                          algorithm to use. The setting "heuristic" "miqp", "sbd",  "heuristic if fidelity = 1-3. sbd otherwise"
 power_flow
 cycle_model
 is_discrete
@@ -126,7 +127,7 @@ The more formal input format is as follows
     "algorithm": {
       "type": "string",
       "description": "Choice of algorithm to run. miqp=full mixed integer model. sbd=scenario based decomposition. vns=variable neighborhood search",
-      "enum": ["miqp", "sbd", "vns", "heuristic"],
+      "enum": ["miqp", "sbd", "heuristic"],
       "default": "heuristic if fidelity = 1-3. sbd otherwise"
     },
     "power_flow": {
