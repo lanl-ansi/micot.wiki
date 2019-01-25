@@ -123,10 +123,18 @@ is_discrete               This is a parameter to tell RDT whether to model
                           controlled by the "fidelity" parameter,  When 
                           "fidelity=1" the default for this parameter 
                           is false.  true is used when "fidelity=2,3,4,5"
-solver
-solver_iteration_timeout
-phase_variation
-
+solver                    This parameter controls which optimization solver
+                          is used by the RDT algorithms. "cplex" is used
+                          for cplex.  "scip" is used for the scip solver.
+                          "bonmin" is used for the bonmin solver. The default
+                          is "scip".
+solver_iteration_timeout  This is parameter is used to determine how long the
+                          algorithm is allowed to spend per iteration. It loosely
+                          controls how much computation time RDT is allowed to 
+                          use.  The default is no time out.
+phase_variation           This is a parameter that controls how imbalanced the 
+                          power flows can be at transformers. It is a number 
+                          between 0 and 1. The default is 0.15.
 ```
 
 ## JSON Input Format
