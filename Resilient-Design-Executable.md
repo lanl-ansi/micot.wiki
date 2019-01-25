@@ -92,7 +92,14 @@ algorithm                 This is a parameter to tell RDT which optimization
                           the "fidelity" parameter ,  When "fidelity=1,2,3" the
                           default for this parameter is "heuristic".  "sbd" is used
                           when "fidelity=4,5"
-power_flow
+power_flow                This is a parameter to tell RDT which model of power
+                          flow physics to use. The setting "network_flow" is
+                          used to denote a transportation model. The setting
+                          "lindist_flow" is used to denote a lindist flow.
+                          This is an advanced setting that can be controlled by
+                          the "fidelity" parameter ,  When "fidelity=1,2" the
+                          default for this parameter is "network_flow".  
+                          "lindist_flow" is used when "fidelity=3,4,5"
 cycle_model
 is_discrete
 solver
