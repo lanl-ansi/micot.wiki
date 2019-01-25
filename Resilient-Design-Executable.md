@@ -149,6 +149,24 @@ has_phase                 An array of whether or not a bus has a phase
 
 ```
 
+The loads (power consumption points) are defined with the following parameters
+
+```code
+
+id                        A string that uniquely identifies the load
+node_id                   The id of the node (bus) the load is connected to
+has_phase                 An array of whether or not a load has a phase
+max_real_phase            An array of the desired active load in each phase
+max_reactive_phase        An array of the desired reactive load in each phase
+is_critical               Boolean for whether or not the load is critical
+
+```
+
+The generators (power consumption points) are defined with the following parameters
+
+```code
+
+```
 
 ## JSON Input Format
 
