@@ -97,9 +97,9 @@ power_flow                This is a parameter to tell RDT which model of power
                           used to denote a transportation model. The setting
                           "lindist_flow" is used to denote a lindist flow.
                           This is an advanced setting that can be controlled by
-                          the "fidelity" parameter ,  When "fidelity=1,2" the
+                          the "fidelity" parameter,  When "fidelity=1,2" the
                           default for this parameter is "network_flow".  
-                          "lindist_flow" is used when "fidelity=3,4,5"
+                          "lindist_flow" is used when "fidelity=3,4,5".
 cycle_model               This is a parameter to tell RDT which model of cycle
                           constraints to use. The setting "none" is used if
                           networks are all allowed operate with loops.  The
@@ -112,8 +112,17 @@ cycle_model               This is a parameter to tell RDT which model of cycle
                           constraints through a network flow representation.
                           It does not require an exponential number of 
                           constraints but is less efficient for optimization
-                          solvers.
-is_discrete
+                          solvers. This is an advanced setting that can be 
+                          controlled by the "fidelity" parameter,  When 
+                          "fidelity=1,2,3,4" the default for this parameter 
+                          is "none".  "flow" is used when "fidelity=5"
+is_discrete               This is a parameter to tell RDT whether to model
+                          design variables as discrete choices or continuous
+                          choices. False indicates continuous and true indicates
+                          discrete. This is an advanced setting that can be 
+                          controlled by the "fidelity" parameter,  When 
+                          "fidelity=1" the default for this parameter 
+                          is false.  true is used when "fidelity=2,3,4,5"
 solver
 solver_iteration_timeout
 phase_variation
