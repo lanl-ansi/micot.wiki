@@ -65,7 +65,8 @@ The input for the RDT software is JSON based.  The top level configuration param
 
 ```code
 
-critical_load_met         This is a number between 0 and 1 that is used in resilience modeling.  This parameter is used to determine the minimum amount of critical load that must be met in each damage scenario. The parameter is optional and the default value is .98 
+critical_load_met         This is a number between 0 and 1 that is used in resilience modeling.  
+                          This parameter is used to determine the minimum amount of critical load that must be met in each damage scenario. The parameter is optional and the default value is .98 
 total_load_met
 fidelity
 algorithm
