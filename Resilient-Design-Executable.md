@@ -82,7 +82,16 @@ fidelity                  This is a high level RDT configuration parameter that 
                           the highest fidelity but could require significant 
                           computation time. The default is 1.
 algorithm                 This is a parameter to tell RDT which optimization 
-                          algorithm to use. The setting "heuristic" "miqp", "sbd",  "heuristic if fidelity = 1-3. sbd otherwise"
+                          algorithm to use. The setting "heuristic" is used 
+                          to denote a heuristic approach. The setting "miqp"
+                          is used to denote posing the problem as a mixed
+                          integer quadratic program (miqp). The setting "sbd" is 
+                          used to denote a specialized "scenario based 
+                          decomposition" algorithm to solve the miqp.
+                          This is an advanced setting that can be controlled by
+                          the "fidelity" parameter ,  When "fidelity=1,2,3" the
+                          default for this parameter is "heuristic".  "sbd" is used
+                          when "fidelity=4,5"
 power_flow
 cycle_model
 is_discrete
