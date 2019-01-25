@@ -213,6 +213,17 @@ xmatrix                      An array of the reactance terms for the line
 
 ```
 
+The scenarios are defined with the following parameters
+
+```code
+
+id                             A string that uniquely identifies the scenario
+hardened_disabled_lines        An array of power lines that are damaged after being
+                               hardened
+disabled_communication_lines   An array of communication lines that are damaged
+disabled_lines                 An array of power lines that are damaged
+
+```
 
 ## JSON Input Format
 
@@ -638,7 +649,42 @@ The more formal input format is as follows
 }
 ```
 
-# JSON Output Format
+# Output Format
+
+The output for the RDT software is JSON based.  The top level output parameters include
+
+```code
+
+design_cost               The cost of the chosen design
+total_load                The total load that can be satisfied by the 
+                          demand (per unit)
+
+```
+
+The design solution for power lines includes
+
+```code
+
+id                         The unique identifier of the line.
+hardened                   Boolean for whether or not the line is
+                           hardened.
+built                      Boolean for whether or not the line is
+                           built.
+switch_built               Boolean for whether or not a switch is
+                           added to a line.
+```
+
+The design solution for generators includes
+
+```code
+
+id                         The unique identifier of the generator.
+built_capacity             The capacity of the built generator (0 if
+                           the generator is not built)
+```
+
+
+## JSON Output Format
 
 ```json
 {
