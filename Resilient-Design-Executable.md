@@ -2,7 +2,7 @@
 
 1. Download and install the [java 7](http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html) or later run time environment. RDT is designed to be compatible with java 7.0.0.0 and later.  It has been tested under the following java versions.
 
-| | Windows 7                | Windows 10                 | Debian Weeezy                          | Ubuntu 16.04.1 |
+| | Windows 7                | Windows 10                 | Debian Weeezy                          | Ubuntu 18.10 |
 |:---------------| :-------------------------:|:--------------------------:|:--------------------------------------:|:---------------------------------:|
 JAVA version | oracle build 1.8.0_121-b13 | oracle build 1.8.0_121-b13 | openJDK build 1.7.0_111-2.6.7-2~deb8u1 | OpenJDK version 1.8.0_121|
 
