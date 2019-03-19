@@ -185,7 +185,7 @@ id                        A string that uniquely identifies the line
 node1_id                  The id of one node (bus) the line is connected to
 node2_id                  The id of one node (bus) the line is connected to
 has_phase                 An array of whether or not a line carries a phase
-capacity                  per unit capacity of the line 
+capacity                  per unit capacity (rating) of the line 
 length                    per unit length of the line 
 num_phases                The number of phases the line carries
 is_transformer            Whether or the line is a transformer
